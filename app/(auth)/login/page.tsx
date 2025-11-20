@@ -1,9 +1,10 @@
 import Image from "next/image";
 import React from "react";
-import { FaGoogle, FaGithub } from "react-icons/fa";
 
 import Button from "@/components/button";
 import Input from "@/components/input";
+
+import AuthForm from "../components/AuthForm";
 
 function page() {
   return (
@@ -22,11 +23,11 @@ function page() {
             nesciunt, sed obcaecati quidem fuga esse eum magnam eligendi!
             Tempore id sequi quis!
           </p>
-          <Button>Create and New account</Button>
+          <Button variant="outlined">Create and New account</Button>
         </div>
       </div>
       <div className="flex size-full h-screen items-center justify-center ">
-        <form action="" className="w-4/5 space-y-6 ">
+        <div className="w-4/5 space-y-6 ">
           <h1 className="semibold text-2xl">
             Sign in to Create <span className="text-blue-700">Coder</span> Forum
           </h1>
@@ -40,15 +41,12 @@ function page() {
             </div>
           </div>
 
-          <Button>Sign in</Button>
+          <Button variant="normal">Sign in</Button>
           {/* <button className="mt-6 w-full rounded-xl bg-blue-700 p-2 font-bold text-white">
             Sign in
           </button> */}
-          <div className="flex gap-2 ">
-            <Button icon={FaGoogle}>Login with Google</Button>
-            <Button icon={FaGithub}>Login with Github</Button>
-          </div>
-        </form>
+          <AuthForm></AuthForm>
+        </div>
       </div>
     </div>
   );
