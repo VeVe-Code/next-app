@@ -6,12 +6,13 @@ import { FaGoogle, FaGithub } from "react-icons/fa";
 import { Bounce, toast } from "react-toastify";
 
 import Button from "@/components/button";
+import Routes from "@/route";
 
 function AuthForm() {
-  const loginwithgithub = async () => {
+  const loginwithAuth = async (type: "github" | "google") => {
     try {
-      await signIn("github", {
-        redirectTo: "/",
+      await signIn(type, {
+        redirectTo: Routes.Home,
       });
     } catch (e) {
       if (e) {
@@ -31,11 +32,19 @@ function AuthForm() {
   };
   return (
     <div className="flex w-full gap-2">
-      <Button icon={FaGoogle} variant="outlined">
+      <Button
+        icon={FaGoogle}
+        onClick={() => loginwithAuth("google")}
+        variant="outlined"
+      >
         Login with Google
       </Button>
 
-      <Button icon={FaGithub} variant="outlined" onClick={loginwithgithub}>
+      <Button
+        icon={FaGithub}
+        variant="outlined"
+        onClick={() => loginwithAuth("github")}
+      >
         Login with Github
       </Button>
     </div>
